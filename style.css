@@ -1,0 +1,244 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #070b14;
+    color: white;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 340px;
+    min-width: 340px;
+    padding: 28px;
+    background: #0c1423;
+    border-right: 1px solid #1c2b43;
+    z-index: 1000;
+}
+
+.logo h2 {
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #368cff;
+}
+
+.logo p {
+    color: #8192aa;
+    margin-top: 7px;
+    font-size: 12px;
+}
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+    margin-top: 35px;
+    gap: 8px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px;
+    background: #111e31;
+    border: 1px solid #263b5b;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #368cff;
+}
+
+.search-box button {
+    width: 48px;
+    border: none;
+    background: #368cff;
+    color: white;
+    font-size: 24px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.location-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: 1px solid #368cff;
+    background: transparent;
+    color: #64a6ff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.location-btn:hover {
+    background: #368cff;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* INFORMATION CARD */
+
+.info-card {
+    margin-top: 35px;
+    padding: 20px;
+    background: #111e31;
+    border: 1px solid #243b5b;
+    border-radius: 12px;
+}
+
+.info-card h3,
+.instructions h3 {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+#placeName {
+    color: #65a8ff;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.coordinates {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.coordinates small {
+    color: #8093ad;
+}
+
+.coordinates h4 {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.instructions {
+    margin-top: 35px;
+}
+
+.instructions p {
+    color: #91a1b7;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.status {
+    color: #53d69a;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+/* MAP */
+
+.map-container {
+    flex: 1;
+    position: relative;
+    min-width: 0;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    background: #101827;
+}
+
+.map-heading {
+    position: absolute;
+    z-index: 500;
+    top: 25px;
+    left: 30px;
+    padding: 18px 22px;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(7,11,20,.85);
+    backdrop-filter: blur(12px);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.map-heading span {
+    font-size: 10px;
+    color: #56a0ff;
+    letter-spacing: 3px;
+}
+
+.map-heading h1 {
+    margin-top: 8px;
+    font-size: 24px;
+}
+
+/* LEAFLET CONTROLS */
+
+.leaflet-control-zoom a {
+    background: #0c1423 !important;
+    color: white !important;
+    border-color: #263b5b !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    background: #0c1423;
+    color: white;
+}
+
+@media (max-width: 750px) {
+
+    .app {
+        flex-direction: column;
+        height: 100dvh;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .logo p {
+        display: none;
+    }
+
+    .search-box {
+        margin-top: 15px;
+    }
+
+    .info-card,
+    .instructions {
+        display: none;
+    }
+
+    .status {
+        margin-top: 12px;
+    }
+
+    .map-container {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .map-heading {
+        top: 12px;
+        left: 12px;
+    }
+
+    .map-heading h1 {
+        font-size: 17px;
+    }
+}

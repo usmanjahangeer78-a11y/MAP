@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interactive Maps App</title>
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>MAP<span>X</span></h2>
+                <p>Explore the world</p>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search city or place..."
+                >
+
+                <button id="searchBtn">⌕</button>
+            </div>
+
+            <button class="location-btn" id="locateBtn">
+                ◎ Find My Location
+            </button>
+
+            <div class="info-card">
+                <h3>Location Information</h3>
+
+                <p id="placeName">No location selected</p>
+
+                <div class="coordinates">
+                    <div>
+                        <small>Latitude</small>
+                        <h4 id="latitude">--</h4>
+                    </div>
+
+                    <div>
+                        <small>Longitude</small>
+                        <h4 id="longitude">--</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>Map Controls</h3>
+                <p>• Search any city</p>
+                <p>• Click anywhere on map</p>
+                <p>• Zoom in and out</p>
+                <p>• Find your current location</p>
+            </div>
+
+            <p class="status" id="status">
+                Ready to explore
+            </p>
+
+        </aside>
+
+        <!-- MAP AREA -->
+        <main class="map-container">
+
+            <div id="map"></div>
+
+            <div class="map-heading">
+                <span>WORLD EXPLORER</span>
+                <h1>Discover Places.</h1>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
